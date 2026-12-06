@@ -1,0 +1,44 @@
+[
+  {
+    "codigo": "CA-2026-7K4M2P",
+    "placa": "AB123CD",
+    "vehiculo": "Toyota Corolla 2022",
+    "etapa": 3,
+    "ingreso": "2026-11-24",
+    "entregaEstimada": "2026-12-09",
+    "servicios": [
+      "Pintura completa bicapa",
+      "Latonería de puerta trasera",
+      "Pulitura espejo"
+    ],
+    "tecnico": "Jesús M."
+  },
+  {
+    "codigo": "CA-2026-9QX8RT",
+    "placa": "XY987ZW",
+    "vehiculo": "Ford F-150 2021",
+    "etapa": 2,
+    "ingreso": "2026-11-28",
+    "entregaEstimada": "2026-12-14",
+    "servicios": [
+      "Reparación de capó",
+      "Pintura de guardafangos",
+      "Cambio de parachoques delantero"
+    ],
+    "tecnico": "Andrés R."
+  },
+  {
+    "codigo": "CA-2026-3HN6WZ",
+    "placa": "TR456KL",
+    "vehiculo": "Hyundai Tucson 2023",
+    "etapa": 5,
+    "ingreso": "2026-11-10",
+    "entregaEstimada": "2026-12-06",
+    "servicios": [
+      "Pintura tricapa perlada",
+      "Pulitura de faros",
+      "Detailing de interiores"
+    ],
+    "tecnico": "Marielys P."
+  }
+]

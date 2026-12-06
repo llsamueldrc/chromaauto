@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f6f3ee;
+  --color-cream-2: #ede8df;
+  --color-paper: #ffffff;
+  --color-ink: #141414;
+  --color-ink-soft: #3a3a3a;
+  --color-muted: #6b665d;
+  --color-red: #dc2626;
+  --color-steel: #1e3a8a;
+  --color-steel-bright: #2c4fbf;
+  --color-dark: #0b0c0e;
+  --color-dark-2: #14161a;
+  --color-dark-3: #1c1f24;
+  --color-line: #d8d1c5;
+  --color-line-dark: #2a2e35;
+
+  --font-display: var(--font-sora);
+  --font-sans: var(--font-inter);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  --shadow-brutal: 6px 6px 0 var(--color-ink);
+  --shadow-brutal-sm: 4px 4px 0 var(--color-ink);
+  --shadow-brutal-steel: 6px 6px 0 var(--color-steel);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-steel);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-steel);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream-2);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink);
+    border: 3px solid var(--color-cream-2);
+  }
+}
+
+@layer components {
+  .brutal {
+    border: 1.5px solid var(--color-ink);
+    box-shadow: var(--shadow-brutal);
+  }
+
+  .brutal-sm {
+    border: 1.5px solid var(--color-ink);
+    box-shadow: var(--shadow-brutal-sm);
+  }
+
+  .brutal-steel {
+    border: 1.5px solid var(--color-steel);
+    box-shadow: var(--shadow-brutal-steel);
+  }
+
+  .brutal-hover {
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .brutal-hover:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--color-ink);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+    text-wrap: balance;
+  }
+
+  .surface-grid {
+    background-image:
+      linear-gradient(to right, rgb(20 20 20 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(20 20 20 / 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .surface-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(246 243 238 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(246 243 238 / 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+}
+
+@layer utilities {
+  .animate-marquee {
+    animation: chroma-marquee 30s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-marquee-slow {
+    animation: chroma-marquee 48s linear infinite;
+    will-change: transform;
+  }
+
+  .reveal {
+    animation: chroma-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .reveal-1 {
+    animation-delay: 90ms;
+  }
+
+  .reveal-2 {
+    animation-delay: 180ms;
+  }
+
+  .reveal-3 {
+    animation-delay: 270ms;
+  }
+
+  .reveal-4 {
+    animation-delay: 360ms;
+  }
+
+  .animate-blink {
+    animation: chroma-blink 1.8s steps(2, start) infinite;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes chroma-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes chroma-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chroma-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-slow,
+  .reveal,
+  .animate-blink {
+    animation: none !important;
+  }
+
+  .brutal-hover {
+    transition: none;
+  }
+}
+
+/* ── Modo oscuro ────────────────────────────────────────────
+   Se sobreescriben solo las utilidades de superficie/texto
+   claras. Las secciones ya oscuras (bg-dark, bg-steel, bg-ink,
+   text-cream, border-cream) se mantienen intactas. */
+.dark {
+  color-scheme: dark;
+}
+
+.dark .bg-cream {
+  background-color: #0b0d11;
+}
+
+.dark .bg-cream\/95 {
+  background-color: rgba(11, 13, 17, 0.95);
+}
+
+.dark .bg-cream-2 {
+  background-color: #111419;
+}
+
+.dark .bg-paper {
+  background-color: #171b22;
+}
+
+.dark .text-ink {
+  color: #f4f0e8;
+}
+
+.dark .text-ink-soft {
+  color: #d6d1c7;
+}
+
+.dark .text-muted {
+  color: #a49e94;
+}
+
+.dark .text-muted\/40 {
+  color: rgba(164, 158, 148, 0.4);
+}
+
+.dark .text-muted\/50 {
+  color: rgba(164, 158, 148, 0.5);
+}
+
+.dark .text-steel {
+  color: #93a8ff;
+}
+
+.dark .text-steel\/20 {
+  color: rgba(147, 168, 255, 0.2);
+}
+
+.dark .border-ink {
+  border-color: #3a4049;
+}
+
+.dark .border-ink\/10 {
+  border-color: rgba(244, 240, 232, 0.1);
+}
+
+.dark .border-ink\/15 {
+  border-color: rgba(244, 240, 232, 0.16);
+}
+
+.dark .border-line {
+  border-color: #262b33;
+}
+
+.dark .focus\:ring-steel:focus {
+  --tw-ring-color: #93a8ff;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #111419;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3a4049;
+  border-color: #111419;
+}

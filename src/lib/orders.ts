@@ -221,7 +221,7 @@ export async function crearLead(
   ip: string,
 ): Promise<void> {
   if (DEMO_MODE) {
-    demo.crearLead(datos, ip);
+    demo.crearLead(datos);
     return;
   }
 

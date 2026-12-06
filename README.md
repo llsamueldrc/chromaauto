@@ -116,3 +116,10 @@ npm run db:admin   # crea o actualiza el administrador
    base de datos.
 4. El sitio fuerza HTTPS en producción y redirige `/admin` al login cuando no
    hay sesión.
+
+## Créditos de imágenes
+
+- **Hero**: “Toyota Corolla 1.6 XLi 2012”, foto de order_242 (Chile),
+  [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Toyota_Corolla_1.6_XLi_2012_(14046234503).jpg>),
+  licencia [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+  Recortada para el hero.

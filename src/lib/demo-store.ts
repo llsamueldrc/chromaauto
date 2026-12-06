@@ -214,7 +214,7 @@ export function actualizarOrden(
   return orden;
 }
 
-export function crearLead(datos: LeadValidado, _ip: string): void {
+export function crearLead(datos: LeadValidado): void {
   estado().leads.unshift({
     id: randomUUID(),
     nombre: datos.nombre,

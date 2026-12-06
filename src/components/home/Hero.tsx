@@ -90,7 +90,7 @@ export function Hero() {
           <div className="relative aspect-[4/5] w-full overflow-hidden border-[1.5px] border-ink bg-cream-2 sm:aspect-[5/5] lg:aspect-[4/5]">
             <Image
               src="/images/hero.jpg"
-              alt="Vehículo blanco dentro de la cabina de pintura de ChromaAuto"
+              alt="Toyota Corolla 2012 plateado con acabado bicapa"
               fill
               preload
               sizes="(min-width: 1024px) 46vw, 100vw"
@@ -111,7 +111,7 @@ export function Hero() {
                 Proyecto CA-2026-014
               </p>
               <p className="display mt-1 text-2xl font-bold text-cream sm:text-3xl">
-                Toyota Corolla · Bicapa
+                Toyota Corolla 2012 · Bicapa
               </p>
             </div>
           </div>
